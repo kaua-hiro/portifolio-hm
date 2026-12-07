@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaua-hiro.github.io/portifolio-hm/sitemap.xml
