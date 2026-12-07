@@ -14,7 +14,7 @@
 
 ### [Acessar o site →](https://kaua-hiro.github.io/portifolio-hm/)
 
-<img src="assets/images/og-image.png" alt="Prévia do site" width="720">
+<img src=".github/assets/preview.webp" alt="Prévia do topo do site" width="820">
 
 </div>
 
@@ -47,6 +47,7 @@ Página de vendas pensada para **quem não é da área de tecnologia**: linguage
 ```text
 portifolio-hm/
 ├── .github/
+│   ├── assets/               # Imagens do README
 │   └── workflows/
 │       └── deploy.yml        # Deploy automático no GitHub Pages
 ├── assets/
