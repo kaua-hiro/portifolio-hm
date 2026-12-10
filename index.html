@@ -70,6 +70,55 @@
         .gooey-container { filter:none!important }
         #gooey-text-2 { display:none!important }
     </style></noscript>
+
+    <!-- Overrides fora do bundle (site.min.css não tem fonte editável aqui) -->
+    <style>
+        /* CTA "Menos visitantes perdidos": centralizado sob o título, texto e botão lado a lado no desktop */
+        .growth-return-action { margin-inline: auto; width: min(100%, 640px); flex-direction: row; align-items: center; gap: 1.5rem; padding: 1.25rem 1.25rem 1.25rem 1.75rem }
+        .growth-return-action p { flex: 1 }
+        .growth-return-action .growth-button { width: auto; flex-shrink: 0 }
+        @media (max-width: 760px) {
+            .growth-return-action { flex-direction: column; align-items: stretch; text-align: center; padding: 1.5rem }
+            .growth-return-action .growth-button { width: 100% }
+        }
+
+        /* Projetos em grid */
+        .projects-grid-section { position: relative; z-index: 10; color: #fff; padding: clamp(5rem, 10vw, 8rem) 0 }
+        .projects-grid__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem) }
+        .projects-grid__head h2 { margin: 0; font-size: clamp(2.3rem, 4.5vw, 4.2rem); line-height: 1.05; text-transform: uppercase }
+        .projects-grid__head h2 span { color: #67c6ff }
+        .projects-grid__head p { margin: 0; max-width: 26rem; color: #b8c8d8; font-size: 1rem; line-height: 1.6 }
+        .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0 }
+        .project-card { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; padding: 1rem; border-radius: 1.25rem; background: linear-gradient(135deg, #0c2646b3, #030d1ce6); border: 1px solid #67c6ff2e; transition: border-color .35s, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s }
+        .project-card:hover { border-color: #67c6ff70; transform: translateY(-4px); box-shadow: 0 1.25rem 3rem #00000059 }
+        .project-card__cover { display: block; width: 100%; height: 100%; min-height: 15rem; border-radius: .85rem; overflow: hidden; background: #050a14 }
+        .project-card__cover img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .6s cubic-bezier(.2,.8,.2,1) }
+        .project-card:hover .project-card__cover img { transform: scale(1.04) }
+        .project-card__body { display: flex; flex-direction: column; padding: .25rem .25rem .25rem 0; min-width: 0 }
+        .project-card__tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .85rem; padding: 0; list-style: none }
+        .project-card__tags li { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9fdcff; background: #67c6ff14; border: 1px solid #67c6ff38; border-radius: 999px; padding: .25rem .65rem }
+        .project-card__title { margin: 0 0 .5rem; font-size: 1.35rem; line-height: 1.2 }
+        .project-card__desc { margin: 0 0 1.25rem; color: #b8c8d8; font-size: .92rem; line-height: 1.55 }
+        .project-card__actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto }
+        .project-btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .65rem 1.1rem; border-radius: 999px; font-size: .82rem; font-weight: 600; text-decoration: none; transition: background .3s, color .3s, border-color .3s, transform .3s }
+        .project-btn svg { width: 14px; height: 14px }
+        .project-btn--primary { background: #fff; color: #0a0f1c }
+        .project-btn--primary:hover { background: #67c6ff; transform: translateY(-2px) }
+        .project-btn--ghost { color: #fff; border: 1px solid #ffffff38 }
+        .project-btn--ghost:hover { border-color: #25D366; color: #25D366; transform: translateY(-2px) }
+        .project-btn:focus-visible { outline: 2px solid #67c6ff; outline-offset: 3px }
+        @media (max-width: 1100px) { .projects-grid { grid-template-columns: 1fr } }
+        @media (max-width: 600px) {
+            .project-card { grid-template-columns: 1fr; gap: 1rem }
+            .project-card__cover { height: auto; min-height: 0; aspect-ratio: 16 / 10 }
+            .project-card__body { padding: 0 .25rem .25rem }
+            .project-card__actions .project-btn { flex: 1; padding-inline: .7rem }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .project-card, .project-card__cover img, .project-btn { transition: none }
+            .project-card:hover, .project-card:hover .project-card__cover img { transform: none }
+        }
+    </style>
 </head>
 
 <body class="bg-black text-gray-200 antialiased selection:bg-[#007bff]/30 selection:text-white overflow-x-hidden" style="background-color:#000;margin:0;padding:0;">
@@ -127,7 +176,7 @@
             <div class="flex flex-col items-center w-full flex-1 mb-6 sm:mb-8">
                 <!-- Hero title shimmer wrapper -->
                 <div class="hero-title-wrap relative py-4 w-full">
-                    <h1 id="hero-title" class="font-heading block text-center mx-auto py-1 h-max w-full max-w-[95vw] font-bold tracking-tighter text-white uppercase overflow-visible" style="font-size: clamp(3rem, 9vw, 6rem); line-height: 1.15;">
+                    <h1 id="hero-title" class="font-heading block text-center mx-auto py-1 h-max w-full max-w-[95vw] font-bold tracking-tighter text-white uppercase overflow-visible" style="font-size: clamp(2.4rem, 6vw, 4.25rem); line-height: 1.12;">
                         <span class="split-line">
                             <span class="block">
                                 Sua empresa merece um site
@@ -143,7 +192,7 @@
                         </svg>
 
                         <div class="hero-blur-in">
-                            <span class="no-split flex flex-row flex-wrap items-baseline justify-center mt-1 sm:mt-2" style="font-size: clamp(1.65rem, 6.8vw, 6rem);">
+                            <span class="no-split flex flex-row flex-wrap items-baseline justify-center mt-1 sm:mt-2" style="font-size: clamp(1.5rem, 5vw, 4.25rem);">
                                 <!-- Gooey Container using Grid to maintain natural baseline and height -->
                                 <span class="relative inline-grid place-items-center gooey-container" style="filter: url(#gooey-threshold);">
                                     <span id="gooey-text-1" class="col-start-1 row-start-1 text-white whitespace-nowrap select-none">que gera conversão</span>
@@ -157,8 +206,8 @@
 
             <!-- Benefit-driven subheadline -->
             <p class="hero-subtitle-reveal mt-2 font-heading text-sm sm:text-base text-gray-300/80 font-heading max-w-lg mx-auto leading-relaxed backdrop-blur-md rounded-lg p-2 tracking-wide">
-                Sou Kauã Hiro, criador de sites e sistemas para empresas. Faço sites profissionais, sistemas sob medida e automações. Combino estratégia, visual e tecnologia para entregar <span class="text-white font-medium border-b border-[#007bff]/50 pb-0.5 cursor-hover hover:border-[#007bff] hover:text-[#00bfff] transition-colors hover:drop-shadow-[0_0_10px_rgba(0,123,255,0.8)]">soluções
-                    rápidas e sob medida</span> que apresentam seu valor, tiram trabalho manual da sua rotina e levam seu cliente pra onde importa.
+                Sou Kauã Hiro e crio sites, sistemas e automações para empresas. Você fala direto comigo, do primeiro contato à publicação, e recebe <span class="text-white font-medium border-b border-[#007bff]/50 pb-0.5 cursor-hover hover:border-[#007bff] hover:text-[#00bfff] transition-colors hover:drop-shadow-[0_0_10px_rgba(0,123,255,0.8)]">soluções
+                    rápidas e sob medida</span> para atrair mais clientes e tirar o trabalho manual da sua rotina.
             </p>
 
             <!-- Conversion Action Directives -->
@@ -257,14 +306,134 @@
         </div>
     </section>
 
-    <section id="projects" class="works-wheel-section" aria-labelledby="projects-heading">
-        <div class="works-wheel" id="works-wheel">
-            <div class="works-wheel__stage" id="works-wheel-stage" tabindex="0" aria-label="Projetos. Role a página ou use as setas para navegar.">
-                <div class="works-wheel__rotor" id="works-wheel-rotor"></div>
+    <section id="projects" class="projects-grid-section" aria-labelledby="projects-heading">
+        <div class="growth-wrap">
+            <div class="projects-grid__head reveal">
+                <h2 class="font-heading" id="projects-heading">Projetos em <span>Destaque.</span></h2>
+                <p>Sites, sistemas e automações entregues para negócios reais. Clique para ver cada um no ar.</p>
             </div>
-            <h2 class="works-wheel__label font-heading" id="projects-heading">Projetos em<br><span>Destaque.</span></h2>
-            <div class="works-wheel__title font-heading" id="works-wheel-title" aria-live="polite"></div>
-            <p class="works-wheel__hint">Role para explorar</p>
+            <ul class="projects-grid">
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://teadv.com.br/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/teadv.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Landing page</li></ul>
+                        <h3 class="project-card__title font-heading">TEADV Advocacia</h3>
+                        <p class="project-card__desc">Site institucional para escritório de advocacia, com áreas de atuação claras e contato rápido para quem precisa de orientação jurídica.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://teadv.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto TEADV Advocacia (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+TEADV+Advocacia." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://www.anjosdaguardacrechedecaes.com.br/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/anjos.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Landing page</li></ul>
+                        <h3 class="project-card__title font-heading">Anjos da Guarda</h3>
+                        <p class="project-card__desc">Site para creche de cães que apresenta a estrutura, os serviços e leva o tutor direto para o agendamento.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://www.anjosdaguardacrechedecaes.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto Anjos da Guarda (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+Anjos+da+Guarda." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://meu-saas-barbearia-dun.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/barberflow.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Sistemas</li></ul>
+                        <h3 class="project-card__title font-heading">BarberFlow</h3>
+                        <p class="project-card__desc">SaaS de agendamento para barbearia: o cliente escolhe serviço, profissional e horário livre, acompanha as reservas e o dono vê agenda e faturamento num painel.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://meu-saas-barbearia-dun.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto BarberFlow (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+BarberFlow." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://finops-ledger-opal.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/ledger.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Sistemas</li></ul>
+                        <h3 class="project-card__title font-heading">Ledger</h3>
+                        <p class="project-card__desc">Painel de gestão financeira com fluxo de caixa, transações, orçamento por categoria e relatórios exportáveis.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://finops-ledger-opal.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto Ledger (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+Ledger." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://novaflow-saas.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/novaflow.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Automação</li><li>Landing page</li></ul>
+                        <h3 class="project-card__title font-heading">NovaFlow</h3>
+                        <p class="project-card__desc">Landing de SaaS para automação que conecta ERPs, marketplaces e APIs financeiras e concilia os dados com IA.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://novaflow-saas.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto NovaFlow (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+NovaFlow." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://solara-energia-solar.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/solara.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Landing page</li></ul>
+                        <h3 class="project-card__title font-heading">Solara Energia Solar</h3>
+                        <p class="project-card__desc">Landing de conversão para energia solar residencial, com hero em vídeo e chamada direta para orçamento.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://solara-energia-solar.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto Solara Energia Solar (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+Solara+Energia+Solar." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://cesarfisioterapia.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/cesar-fisioterapia.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Landing page</li></ul>
+                        <h3 class="project-card__title font-heading">Cesar Fisioterapia</h3>
+                        <p class="project-card__desc">Página para clínica de fisioterapia com tratamentos, diferenciais e chamada para marcar avaliação.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://cesarfisioterapia.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto Cesar Fisioterapia (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+Cesar+Fisioterapia." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://celebra-festas.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/celebra-festas.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Landing page</li></ul>
+                        <h3 class="project-card__title font-heading">Celebra Festas</h3>
+                        <p class="project-card__desc">Site para empresa de festas e eventos, com pacotes, galeria e pedido de orçamento em poucos cliques.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://celebra-festas.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto Celebra Festas (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+Celebra+Festas." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://wedding-invite-sage-ten.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/convite-casamento.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Landing page</li><li>Sistemas</li></ul>
+                        <h3 class="project-card__title font-heading">Convite de Casamento</h3>
+                        <p class="project-card__desc">Convite digital interativo com informações do evento e confirmação de presença dos convidados.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://wedding-invite-sage-ten.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto Convite de Casamento (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+Convite+de+Casamento." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="project-card reveal">
+                    <a class="project-card__cover cursor-hover" href="https://hmarquiteturaprojeto.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/projetos/studio.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></a>
+                    <div class="project-card__body">
+                        <ul class="project-card__tags" aria-label="Categorias"><li>Landing page</li></ul>
+                        <h3 class="project-card__title font-heading">Studio Arquitetura</h3>
+                        <p class="project-card__desc">Portfólio para escritório de arquitetura, com projetos em destaque e visual limpo que valoriza cada obra.</p>
+                        <div class="project-card__actions">
+                            <a class="project-btn project-btn--primary cursor-hover" href="https://hmarquiteturaprojeto.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver o projeto Studio Arquitetura (abre em nova aba)">Ver projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+                            <a class="project-btn project-btn--ghost cursor-hover" href="https://wa.me/5511969240574?text=Ol%C3%A1!+Vim+pelo+seu+portf%C3%B3lio+e+quero+um+projeto+parecido+com+o+Studio+Arquitetura." target="_blank" rel="noopener noreferrer">Quero um parecido</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
         </div>
     </section>
 
